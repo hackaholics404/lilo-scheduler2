@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lilo Scheduler – Alarms</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="main-content" style="max-width: 900px; margin: 24px auto;">
+    <header class="header" style="margin-bottom: 20px;">
+      <div>
+        <h1 class="page-title">Alarms</h1>
+        <p class="page-subtitle">All alarms created via Lilo chatbot.</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Your Alarms</h2>
+          <p class="card-subtitle">Tap the bell to enable/disable, or delete using the trash icon.</p>
+        </div>
+      </div>
+      <div id="alarms-list"></div>
+    </section>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+  <script src="./firebase/firebase-config.js"></script>
+  <script src="js/firebase-init.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script src="js/alarms.js"></script>
+</body>
+</html>

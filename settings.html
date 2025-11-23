@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lilo Scheduler – Settings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fonts + Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Reuse dashboard theme -->
+  <link rel="stylesheet" href="css/dashboard.css" />
+
+  <style>
+    body {
+      background: radial-gradient(circle at top, #eef2ff 0, #f5f7fa 45%, #e5f9f4 100%);
+      font-family: "Inter", system-ui, sans-serif;
+    }
+
+    .settings-shell {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .settings-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .settings-title {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .settings-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .settings-close {
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      background: #ffffff;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 800px) {
+      .settings-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .settings-card {
+      background: #ffffff;
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-sm);
+      padding: 18px 16px;
+    }
+
+    .settings-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .settings-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .settings-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 14px;
+    }
+
+    .settings-row:last-child {
+      border-bottom: none;
+    }
+
+    .settings-row label {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .settings-row span.value {
+      font-weight: 500;
+    }
+
+    /* Toggle switches */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 20px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #e5e7eb;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 14px;
+      width: 14px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.25);
+    }
+    input:checked + .slider {
+      background-color: #0b6efd;
+    }
+    input:checked + .slider:before {
+      transform: translateX(18px);
+    }
+
+    .settings-btn-primary {
+      margin-top: 10px;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #0b6efd, #00c2a8);
+      color: #ffffff;
+    }
+
+    .settings-msg {
+      margin-top: 8px;
+      font-size: 13px;
+      display: none;
+    }
+    .settings-msg.success { color: #16a34a; }
+    .settings-msg.error { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <div class="settings-shell">
+    <div class="settings-header">
+      <div>
+        <div class="settings-title">Settings</div>
+        <div class="settings-subtitle">Account, notifications and preferences for Lilo Scheduler.</div>
+      </div>
+      <button class="settings-close" onclick="window.close()">
+        <i class="fas fa-xmark"></i> Close tab
+      </button>
+    </div>
+
+    <div class="settings-grid">
+      <!-- Left: Account -->
+      <section class="settings-card">
+        <h3>Account</h3>
+        <p>Details for your Lilo Scheduler account.</p>
+
+        <div class="settings-row">
+          <label>Email</label>
+          <span class="value" id="settings-email">Loading…</span>
+        </div>
+        <div class="settings-row">
+          <label>User ID</label>
+          <span class="value" id="settings-uid">Loading…</span>
+        </div>
+
+        <button class="settings-btn-primary" id="btn-reset-password">
+          <i class="fas fa-key"></i> Send password reset link
+        </button>
+
+        <div class="settings-msg" id="reset-msg"></div>
+      </section>
+
+      <!-- Right: Notifications -->
+      <section class="settings-card">
+        <h3>Notification Preferences</h3>
+        <p>How you want Lilo to nudge you about tasks and alarms.</p>
+
+        <div class="settings-row">
+          <label>Email reminders</label>
+          <label class="switch">
+            <input type="checkbox" id="notif-email" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-row">
+          <label>Alarm sound enabled</label>
+          <label class="switch">
+            <input type="checkbox" id="notif-sound" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-row">
+          <label>Daily summary (7 AM)</label>
+          <label class="switch">
+            <input type="checkbox" id="notif-daily" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <button class="settings-btn-primary" id="btn-save-preferences">
+          <i class="fas fa-save"></i> Save preferences
+        </button>
+
+        <div class="settings-msg" id="prefs-msg"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Firebase compat -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+
+  <!-- Your config + init -->
+  <script src="./firebase/firebase-config.js"></script>
+  <script src="js/firebase-init.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    const auth = firebase.auth();
+    const db   = firebase.firestore();
+
+    // Fill account info
+    auth.onAuthStateChanged(async (user) => {
+      const emailEl = document.getElementById("settings-email");
+      const uidEl   = document.getElementById("settings-uid");
+
+      if (!user) {
+        emailEl.textContent = "Not signed in";
+        uidEl.textContent   = "—";
+        return;
+      }
+
+      emailEl.textContent = user.email || "—";
+      uidEl.textContent   = user.uid   || "—";
+
+      // Load preferences from /users/{uid}
+      try {
+        const doc = await db.collection("users").doc(user.uid).get();
+        const data = doc.exists ? doc.data() : {};
+
+        document.getElementById("notif-email").checked = !!data.notifEmail;
+        document.getElementById("notif-sound").checked = !!data.notifSound;
+        document.getElementById("notif-daily").checked = !!data.notifDaily;
+      } catch (err) {
+        console.error("Error loading preferences", err);
+      }
+    });
+
+    // Reset password
+    document.getElementById("btn-reset-password").addEventListener("click", async () => {
+      const msgEl = document.getElementById("reset-msg");
+      msgEl.style.display = "block";
+
+      const user = auth.currentUser;
+      if (!user || !user.email) {
+        msgEl.textContent = "No signed-in user. Please login again.";
+        msgEl.className = "settings-msg error";
+        return;
+      }
+
+      try {
+        await auth.sendPasswordResetEmail(user.email);
+        msgEl.textContent = "Password reset email sent.";
+        msgEl.className = "settings-msg success";
+      } catch (err) {
+        msgEl.textContent = "Failed to send reset email: " + err.message;
+        msgEl.className = "settings-msg error";
+      }
+    });
+
+    // Save preferences
+    document.getElementById("btn-save-preferences").addEventListener("click", async () => {
+      const msgEl = document.getElementById("prefs-msg");
+      msgEl.style.display = "block";
+
+      const user = auth.currentUser;
+      if (!user) {
+        msgEl.textContent = "Please login again to save settings.";
+        msgEl.className = "settings-msg error";
+        return;
+      }
+
+      const notifEmail = document.getElementById("notif-email").checked;
+      const notifSound = document.getElementById("notif-sound").checked;
+      const notifDaily = document.getElementById("notif-daily").checked;
+
+      try {
+        await db.collection("users").doc(user.uid).set(
+          {
+            notifEmail,
+            notifSound,
+            notifDaily
+          },
+          { merge: true }
+        );
+        msgEl.textContent = "Preferences saved.";
+        msgEl.className = "settings-msg success";
+      } catch (err) {
+        msgEl.textContent = "Failed to save: " + err.message;
+        msgEl.className = "settings-msg error";
+      }
+    });
+  </script>
+</body>
+</html>

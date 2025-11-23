@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lilo Scheduler – Weekly Schedule</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+
+  <style>
+    .page-wrap {
+      min-height: 100vh;
+      display: flex;
+    }
+    .content-center {
+      flex: 1;
+      padding: 24px;
+    }
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .week-day-card {
+      background: white;
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 10px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .week-day-card:hover {
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+      transform: translateY(-3px);
+    }
+    .week-day-name {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .week-day-date {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .week-day-chip {
+      display: inline-block;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(11,110,253,0.08);
+      color: #0b6efd;
+      margin-bottom: 4px;
+    }
+    .weekly-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .weekly-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon"><i class="fas fa-clock"></i></div>
+        <div class="logo-text">Lilo Scheduler</div>
+      </div>
+
+      <div class="nav-items">
+        <a class="nav-item nav-dashboard" href="dashboard.html">
+          <i class="fas fa-home"></i><span>Dashboard</span>
+        </a>
+        <a class="nav-item nav-alarms" href="alarms.html">
+          <i class="fas fa-bell"></i><span>Alarms</span>
+        </a>
+        <a class="nav-item nav-weekly active">
+          <i class="fas fa-calendar-week"></i><span>Weekly</span>
+        </a>
+        <a class="nav-item nav-monthly" href="monthly.html">
+          <i class="fas fa-calendar-alt"></i><span>Monthly</span>
+        </a>
+        <a class="nav-item nav-yearly" href="yearly.html">
+          <i class="fas fa-calendar"></i><span>Yearly</span>
+        </a>
+        <a class="nav-item nav-settings" href="settings.html" target="_blank" rel="noopener">
+          <i class="fas fa-cog"></i><span>Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <main class="content-center">
+      <header class="header">
+        <div>
+          <h1 class="page-title">This Week</h1>
+          <p class="page-subtitle" id="week-range-label">Your 7-day plan overview</p>
+        </div>
+      </header>
+
+      <div class="weekly-layout">
+        <!-- Left: week grid -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Weekly Overview</h2>
+            <p class="card-subtitle">Tap a day to focus</p>
+          </div>
+          <div class="week-grid" id="week-grid">
+            <!-- JS will fill 7 days -->
+          </div>
+        </section>
+
+        <!-- Right: weekly queue of tasks -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Weekly Tasks</h2>
+            <p class="card-subtitle">FIFO queue – earliest tasks first</p>
+          </div>
+
+          <form id="weekly-form" style="margin-bottom:12px;">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div>
+                <label for="weekly-day" style="font-size:13px;color:#6b7280;">Day</label>
+                <select id="weekly-day" required style="width:100%;padding:6px 8px;border-radius:10px;border:1px solid #e5e7eb;font-size:13px;">
+                  <option value="">Select day</option>
+                  <option value="0">Sunday</option>
+                  <option value="1">Monday</option>
+                  <option value="2">Tuesday</option>
+                  <option value="3">Wednesday</option>
+                  <option value="4">Thursday</option>
+                  <option value="5">Friday</option>
+                  <option value="6">Saturday</option>
+                </select>
+              </div>
+              <div>
+                <label for="weekly-title" style="font-size:13px;color:#6b7280;">Task</label>
+                <input id="weekly-title" type="text" required placeholder="E.g. DSA practice" style="width:100%;padding:6px 8px;border-radius:10px;border:1px solid #e5e7eb;font-size:13px;">
+              </div>
+              <div>
+                <label for="weekly-time" style="font-size:13px;color:#6b7280;">Time</label>
+                <input id="weekly-time" type="time" required style="width:100%;padding:6px 8px;border-radius:10px;border:1px solid #e5e7eb;font-size:13px;">
+              </div>
+            </div>
+            <button type="submit" class="quick-add-btn" style="margin-top:10px;width:100%;justify-content:center;">
+              <i class="fas fa-plus"></i>&nbsp; Add weekly task
+            </button>
+          </form>
+
+          <div id="weekly-empty" style="font-size:13px;color:#6b7280;">
+            No weekly tasks yet. Add one above.
+          </div>
+
+          <div class="task-list" id="weekly-list" style="margin-top:10px;">
+            <!-- tasks-weekly.js will render queue here -->
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Firebase compat -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+
+  <script src="./firebase/firebase-config.js"></script>
+  <script src="js/firebase-init.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+
+<!-- Then page-specific scripts: -->
+  <script src="js/tasks-today.js"></script>   <!-- or weekly/monthly/yearly -->
+  <script src="js/chatbot.js"></script>      <!-- only where you need chatbot -->
+  <script src="js/chatbot-animations.js"></script>
+
+
+  <script>
+    // Simple week header & 7 day cards
+    document.addEventListener("DOMContentLoaded", () => {
+      const grid = document.getElementById("week-grid");
+      const label = document.getElementById("week-range-label");
+      if (!grid) return;
+
+      const today = new Date();
+      const dayIdx = today.getDay(); // 0-6
+      const start = new Date(today);
+      start.setDate(today.getDate() - dayIdx); // Sunday of this week
+
+      const dayNames = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+      const fullNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+      const end = new Date(start);
+      end.setDate(start.getDate() + 6);
+
+      label.textContent = `${start.toLocaleDateString("en-IN",{day:"2-digit",month:"short"})} – ${end.toLocaleDateString("en-IN",{day:"2-digit",month:"short"})}`;
+
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(start);
+        d.setDate(start.getDate() + i);
+        const card = document.createElement("div");
+        card.className = "week-day-card";
+        if (i === dayIdx) card.style.border = "1px solid #0b6efd40";
+
+        card.innerHTML = `
+          <div class="week-day-name">${fullNames[i]}</div>
+          <div class="week-day-date">${d.toLocaleDateString("en-IN",{day:"2-digit",month:"short"})}</div>
+          <div class="week-day-chip">${dayNames[i]} queue</div>
+          <div style="font-size:12px;color:#6b7280;">Tap tasks on right to see more.</div>
+        `;
+        grid.appendChild(card);
+      }
+    });
+  </script>
+</body>
+</html>

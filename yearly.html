@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lilo Scheduler – Yearly Planner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+
+  <style>
+    .page-wrap { min-height:100vh; display:flex; }
+    .content-center { flex:1; padding:24px; }
+    .year-grid {
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:16px;
+      margin-top:16px;
+    }
+    @media(max-width:900px){ .year-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+    .year-month-card {
+      background:#fff;
+      border-radius:var(--radius-2xl);
+      box-shadow:var(--shadow-sm);
+      padding:10px 12px;
+      font-size:13px;
+    }
+    .year-month-name {
+      font-weight:600;
+      margin-bottom:4px;
+    }
+    .year-month-chip {
+      display:inline-block;
+      font-size:11px;
+      padding:3px 8px;
+      border-radius:999px;
+      background:rgba(11,110,253,0.08);
+      color:#0b6efd;
+      margin-bottom:4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon"><i class="fas fa-clock"></i></div>
+        <div class="logo-text">Lilo Scheduler</div>
+      </div>
+
+      <div class="nav-items">
+        <a class="nav-item nav-dashboard" href="dashboard.html">
+          <i class="fas fa-home"></i><span>Dashboard</span>
+        </a>
+        <a class="nav-item nav-alarms" href="alarms.html">
+          <i class="fas fa-bell"></i><span>Alarms</span>
+        </a>
+        <a class="nav-item nav-weekly" href="weekly.html">
+          <i class="fas fa-calendar-week"></i><span>Weekly</span>
+        </a>
+        <a class="nav-item nav-monthly" href="monthly.html">
+          <i class="fas fa-calendar-alt"></i><span>Monthly</span>
+        </a>
+        <a class="nav-item nav-yearly active">
+          <i class="fas fa-calendar"></i><span>Yearly</span>
+        </a>
+        <a class="nav-item nav-settings" href="settings.html" target="_blank" rel="noopener">
+          <i class="fas fa-cog"></i><span>Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="content-center">
+      <header class="header">
+        <div>
+          <h1 class="page-title" id="year-title">Yearly Planner</h1>
+          <p class="page-subtitle">Goals, exams, and big milestones</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Months</h2>
+          <p class="card-subtitle">Tap a month, save milestones & alarms</p>
+        </div>
+        <div class="year-grid" id="year-grid">
+          <!-- JS will render 12 months -->
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:18px;">
+        <div class="card-header">
+          <h2 class="card-title">Yearly Milestones</h2>
+          <p class="card-subtitle">Priority queue – nearest deadlines first</p>
+        </div>
+
+        <form id="yearly-form" style="margin-bottom:12px;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <div style="flex:1 1 120px;">
+              <label for="yearly-date" style="font-size:13px;color:#6b7280;">Date</label>
+              <input id="yearly-date" type="date" required style="width:100%;padding:6px 8px;border-radius:10px;border:1px solid #e5e7eb;font-size:13px;">
+            </div>
+            <div style="flex:1 1 160px;">
+              <label for="yearly-title" style="font-size:13px;color:#6b7280;">Goal / Exam / Event</label>
+              <input id="yearly-title" type="text" required placeholder="E.g. Final exams" style="width:100%;padding:6px 8px;border-radius:10px;border:1px solid #e5e7eb;font-size:13px;">
+            </div>
+          </div>
+          <button type="submit" class="quick-add-btn" style="margin-top:10px;width:100%;justify-content:center;">
+            <i class="fas fa-plus"></i>&nbsp; Add yearly milestone
+          </button>
+        </form>
+
+        <div id="yearly-empty" style="font-size:13px;color:#6b7280;">
+          No yearly milestones yet. Add one above.
+        </div>
+
+        <div class="task-list" id="yearly-list" style="margin-top:10px;">
+          <!-- tasks-yearly.js will render priority queue here -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+
+  <script src="./firebase/firebase-config.js"></script>
+  <script src="js/firebase-init.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+
+<!-- Then page-specific scripts: -->
+  <script src="js/tasks-today.js"></script>   <!-- or weekly/monthly/yearly -->
+  <script src="js/chatbot.js"></script>      <!-- only where you need chatbot -->
+  <script src="js/chatbot-animations.js"></script>
+
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const grid = document.getElementById("year-grid");
+      const title = document.getElementById("year-title");
+      if (!grid) return;
+
+      const now = new Date();
+      const year = now.getFullYear();
+      title.textContent = "Yearly Planner – " + year;
+
+      const months = [
+        "January","February","March","April","May","June",
+        "July","August","September","October","November","December"
+      ];
+
+      months.forEach((m,idx) => {
+        const card = document.createElement("div");
+        card.className = "year-month-card";
+        if (idx === now.getMonth()) {
+          card.style.border = "1px solid #0b6efd40";
+        }
+        card.innerHTML = `
+          <div class="year-month-name">${m}</div>
+          <div class="year-month-chip">Month ${idx+1}</div>
+          <div style="font-size:12px;color:#6b7280;">Milestones for this month will appear in the list below.</div>
+        `;
+        grid.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>

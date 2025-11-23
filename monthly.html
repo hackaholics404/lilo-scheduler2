@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lilo Scheduler – Monthly Schedule</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+
+  <style>
+    .page-wrap { min-height: 100vh; display: flex; }
+    .content-center { flex: 1; padding: 24px; }
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 16px;
+      font-size: 12px;
+    }
+    .month-cell {
+      min-height: 60px;
+      background:#fff;
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      padding: 6px 6px;
+    }
+    .month-cell-today {
+      border: 1px solid #0b6efd55;
+      box-shadow: 0 10px 24px rgba(15,23,42,0.16);
+    }
+    .month-cell-date {
+      font-weight:600;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    .monthly-layout {
+      display:grid;
+      grid-template-columns:minmax(0,1.3fr) minmax(0,0.7fr);
+      gap:20px;
+    }
+    @media(max-width:900px){ .monthly-layout{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon"><i class="fas fa-clock"></i></div>
+        <div class="logo-text">Lilo Scheduler</div>
+      </div>
+
+      <div class="nav-items">
+        <a class="nav-item nav-dashboard" href="dashboard.html">
+          <i class="fas fa-home"></i><span>Dashboard</span>
+        </a>
+        <a class="nav-item nav-alarms" href="alarms.html">
+          <i class="fas fa-bell"></i><span>Alarms</span>
+        </a>
+        <a class="nav-item nav-weekly" href="weekly.html">
+          <i class="fas fa-calendar-week"></i><span>Weekly</span>
+        </a>
+        <a class="nav-item nav-monthly active">
+          <i class="fas fa-calendar-alt"></i><span>Monthly</span>
+        </a>
+        <a class="nav-item nav-yearly" href="yearly.html">
+          <i class="fas fa-calendar"></i><span>Yearly</span>
+        </a>
+        <a class="nav-item nav-settings" href="settings.html" target="_blank" rel="noopener">
+          <i class="fas fa-cog"></i><span>Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="content-center">
+      <header class="header">
+        <div>
+          <h1 class="page-title" id="month-title">This Month</h1>
+          <p class="page-subtitle">Monthly planner – good for exams, projects & goals</p>
+        </div>
+      </header>
+
+      <div class="monthly-layout">
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Calendar</h2>
+            <p class="card-subtitle">Tap a date to see tasks</p>
+          </div>
+          <div class="month-grid" id="month-grid">
+            <!-- JS will render -->
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Monthly Tasks</h2>
+            <p class="card-subtitle">Stack for overdue; queue for upcoming</p>
+          </div>
+
+          <form id="monthly-form" style="margin-bottom:12px;">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div>
+                <label for="monthly-date" style="font-size:13px;color:#6b7280;">Date</label>
+                <input id="monthly-date" type="date" required style="width:100%;padding:6px 8px;border-radius:10px;border:1px solid #e5e7eb;font-size:13px;">
+              </div>
+              <div>
+                <label for="monthly-title" style="font-size:13px;color:#6b7280;">Task</label>
+                <input id="monthly-title" type="text" required placeholder="E.g. DSA mock test" style="width:100%;padding:6px 8px;border-radius:10px;border:1px solid #e5e7eb;font-size:13px;">
+              </div>
+              <div>
+                <label for="monthly-time" style="font-size:13px;color:#6b7280;">Time</label>
+                <input id="monthly-time" type="time" required style="width:100%;padding:6px 8px;border-radius:10px;border:1px solid #e5e7eb;font-size:13px;">
+              </div>
+            </div>
+            <button type="submit" class="quick-add-btn" style="margin-top:10px;width:100%;justify-content:center;">
+              <i class="fas fa-plus"></i>&nbsp; Add monthly task
+            </button>
+          </form>
+
+          <div id="monthly-empty" style="font-size:13px;color:#6b7280;">
+            No monthly tasks yet. Add one above.
+          </div>
+
+          <div class="task-list" id="monthly-list" style="margin-top:10px;">
+            <!-- tasks-monthly.js will render here -->
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+
+  <script src="./firebase/firebase-config.js"></script>
+  <script src="js/firebase-init.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+
+  <!-- Then page-specific scripts: -->
+  <script src="js/tasks-today.js"></script>   <!-- or weekly/monthly/yearly -->
+  <script src="js/chatbot.js"></script>      <!-- only where you need chatbot -->
+  <script src="js/chatbot-animations.js"></script>
+
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const grid = document.getElementById("month-grid");
+      const title = document.getElementById("month-title");
+      if (!grid) return;
+
+      const today = new Date();
+      const year = today.getFullYear();
+      const month = today.getMonth();
+
+      const monthNames = [
+        "January","February","March","April","May","June",
+        "July","August","September","October","November","December"
+      ];
+      title.textContent = monthNames[month] + " " + year;
+
+      const first = new Date(year, month, 1);
+      const startDay = first.getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      // days of week header
+      const labels = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+      for (let i=0;i<7;i++) {
+        const h = document.createElement("div");
+        h.style.fontWeight="600";
+        h.style.fontSize="11px";
+        h.style.color="#6b7280";
+        h.textContent = labels[i];
+        grid.appendChild(h);
+      }
+
+      for (let i = 0; i < startDay; i++) {
+        const empty = document.createElement("div");
+        grid.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cell = document.createElement("div");
+        cell.className = "month-cell";
+        const isToday = d === today.getDate();
+        if (isToday) cell.classList.add("month-cell-today");
+
+        cell.innerHTML = `
+          <div class="month-cell-date">${d}</div>
+          <div style="font-size:11px;color:#6b7280;">Tasks will appear here.</div>
+        `;
+        grid.appendChild(cell);
+      }
+    });
+  </script>
+</body>
+</html>

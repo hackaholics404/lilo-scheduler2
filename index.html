@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lilo Scheduler – Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+  <div class="auth-shell">
+
+    <section class="auth-hero">
+      <div class="hero-logo">
+        <div class="hero-logo-icon"><i class="fas fa-clock"></i></div>
+        Lilo Scheduler
+      </div>
+      <h1 class="hero-title">Wake. Plan. <span>Win.</span></h1>
+      <p class="hero-subtitle">
+        Login to your wake-up to-dos, alarms and yearly / monthly / weekly schedules.
+      </p>
+
+      <div class="hero-pill">
+        <i class="fas fa-robot"></i>
+        <span>Lilo is here to assist – Schedule, To-Do List, Alarms and more.</span>
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <div class="auth-heading">Welcome back 👋</div>
+      <div class="auth-caption">Enter your details to open your dashboard.</div>
+
+      <form id="login-form">
+        <div class="field-group">
+          <label for="login-email">Email</label>
+          <div class="input-wrap">
+            <i class="fas fa-envelope"></i>
+            <input id="login-email" type="email" required placeholder="you@example.com">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="login-password">Password</label>
+          <div class="input-wrap">
+            <i class="fas fa-lock"></i>
+            <input id="login-password" type="password" required placeholder="••••••••">
+          </div>
+        </div>
+
+        <button class="primary-btn" type="submit">
+          Login
+          <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <div class="msg" id="login-message"></div>
+
+        <p style="margin-top:10px;font-size:12px;color:#6b7280;">
+          New here?
+          <a href="signup.html" style="color:#0b6efd;text-decoration:none;font-weight:500;">Create an account</a>
+        </p>
+      </form>
+    </section>
+  </div>
+
+  <!-- Firebase base -->
+  <!-- Firebase core SDKs -->
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+
+<!-- Correct config path -->
+  <script src="./firebase/firebase-config.js"></script>
+
+
+<!-- Init Firebase -->
+  <script src="js/firebase-init.js"></script>
+
+<!-- Utils -->
+  <script src="js/utils.js"></script>
+
+<!-- AUTH (only ONCE) -->
+  <script src="js/auth.js"></script>
+
+
+
+</body>
+</html>

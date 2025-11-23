@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lilo Scheduler – Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fonts + Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500&family=Roboto+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Dashboard Styles -->
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+
+<body>
+  <div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon"><i class="fas fa-clock"></i></div>
+        <div class="logo-text">Lilo Scheduler</div>
+      </div>
+
+      <div class="nav-items">
+        <a class="nav-item active nav-dashboard">
+          <i class="fas fa-home"></i><span>Dashboard</span>
+        </a>
+
+        <a class="nav-item nav-alarms" href="alarms.html">
+          <i class="fas fa-bell"></i><span>Alarms</span>
+        </a>
+
+        <a class="nav-item nav-weekly" href="weekly.html">
+          <i class="fas fa-calendar-week"></i><span>Weekly</span>
+        </a>
+
+        <a class="nav-item nav-monthly" href="monthly.html">
+          <i class="fas fa-calendar-alt"></i><span>Monthly</span>
+        </a>
+
+        <a class="nav-item nav-yearly" href="yearly.html">
+          <i class="fas fa-calendar"></i><span>Yearly</span>
+        </a>
+
+        <a class="nav-item nav-settings" href="settings.html" target="_blank" rel="noopener">
+          <i class="fas fa-cog"></i><span>Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+
+      <!-- Header -->
+      <header class="header">
+        <div>
+          <h1 class="page-title">Dashboard</h1>
+          <p class="page-subtitle" id="today-label"></p>
+        </div>
+
+        <div class="user-menu">
+          <button class="quick-add-btn" id="quick-add-btn">
+            <i class="fas fa-plus"></i> Quick Add
+          </button>
+
+          <div class="user-avatar" id="user-avatar">LS</div>
+        </div>
+      </header>
+
+      <!-- User Panel -->
+      <div class="user-panel" id="user-panel">
+        <div class="user-panel-header">
+          <div class="user-panel-avatar" id="panel-avatar">LS</div>
+          <div>
+            <div class="user-panel-name" id="panel-name">Lilo User</div>
+            <div class="user-panel-email" id="panel-email">user@gmail.com</div>
+          </div>
+        </div>
+
+        <div class="user-panel-row">
+          User ID: <span id="panel-id">LILO-XXXXXX</span>
+        </div>
+
+        <div class="user-panel-row">
+          Password: <span>Reset (coming soon)</span>
+        </div>
+
+        <div class="user-panel-actions">
+          <button class="btn-outline"><i class="fas fa-lock"></i>&nbsp;Security</button>
+          <button class="btn-danger" id="logout-btn"><i class="fas fa-right-from-bracket"></i></button>
+        </div>
+      </div>
+
+      <!-- Dashboard Grid -->
+      <section class="dashboard-grid">
+
+        <!-- To-Do List -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Wake Up To-Do List</h2>
+              <p class="card-subtitle">Your daily essentials</p>
+            </div>
+          </div>
+
+          <div class="task-list" id="today-tasks-list">
+            <!-- tasks-today.js can override these -->
+            <div class="task-item">
+              <div class="task-checkbox"><i class="fas fa-check"></i></div>
+              <div class="task-content">
+                <div class="task-title">Morning Meditation</div>
+                <div class="task-time">6:30 AM – Daily</div>
+              </div>
+            </div>
+
+            <div class="task-item">
+              <div class="task-checkbox checked"><i class="fas fa-check"></i></div>
+              <div class="task-content">
+                <div class="task-title">Team Standup Meeting</div>
+                <div class="task-time">9:00 AM – Mon, Wed, Fri</div>
+              </div>
+            </div>
+
+            <div class="task-item">
+              <div class="task-checkbox"><i class="fas fa-check"></i></div>
+              <div class="task-content">
+                <div class="task-title">Gym Session</div>
+                <div class="task-time">5:30 PM – Tue, Thu</div>
+              </div>
+            </div>
+
+            <div class="task-item">
+              <div class="task-checkbox"><i class="fas fa-check"></i></div>
+              <div class="task-content">
+                <div class="task-title">Read Book</div>
+                <div class="task-time">10:00 PM – Daily</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Calendar -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="calendar-title">Month Year</h2>
+              <p class="card-subtitle">Tap days to view events</p>
+            </div>
+          </div>
+
+          <div class="calendar">
+            <div class="calendar-header">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div>
+              <div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Alarm Stats -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Alarm Statistics</h2>
+              <p class="card-subtitle">Your weekly performance</p>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value">87%</div>
+              <div class="stat-label">Completion</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">12</div>
+              <div class="stat-label">Active</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">4</div>
+              <div class="stat-label">Recurring</div>
+            </div>
+          </div>
+
+          <canvas id="alarmChart" height="150" style="margin-top:20px;"></canvas>
+        </article>
+
+        <!-- Upcoming -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Upcoming Alarms</h2>
+              <p class="card-subtitle">What’s next</p>
+            </div>
+          </div>
+
+          <div class="task-list" id="upcoming-alarms-list">
+            <div class="task-item">
+              <div class="task-content">
+                <div class="task-title">Wake Up</div>
+                <div class="task-time">Tomorrow 6:30 AM</div>
+              </div>
+            </div>
+
+            <div class="task-item">
+              <div class="task-content">
+                <div class="task-title">Team Meeting</div>
+                <div class="task-time">Wed 9:00 AM</div>
+              </div>
+            </div>
+
+            <div class="task-item">
+              <div class="task-content">
+                <div class="task-title">Dentist</div>
+                <div class="task-time">Thu 2:30 PM</div>
+              </div>
+            </div>
+
+            <div class="task-item">
+              <div class="task-content">
+                <div class="task-title">Movie Night</div>
+                <div class="task-time">Sat 7:00 PM</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- Chat Bubble -->
+  <div class="lilo-assistant" id="lilo-bubble">
+    <i class="fas fa-comment"></i>
+  </div>
+
+  <!-- Chat Window -->
+  <div class="lilo-chat-window" id="lilo-window">
+    <div class="chat-header">
+      <i class="fas fa-robot"></i>
+      <span>Lilo – Schedule Assistant</span>
+    </div>
+    <div class="chat-messages" id="lilo-messages">
+      <div class="message lilo">
+        <div class="message-bubble">Lilo is ready to help!</div>
+      </div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="lilo-input" placeholder="Type a message..." />
+      <button id="lilo-send"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- Firebase compat -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+
+  <!-- Your config + init + helpers -->
+  <script src="./firebase/firebase-config.js"></script>
+  <script src="js/firebase-init.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+
+  <!-- Tasks + Chatbot -->
+  <script src="js/tasks-today.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/chatbot-animations.js"></script>
+
+  <!-- Dashboard Scripts -->
+  <script>
+    function generateCalendar() {
+      const cal = document.querySelector(".calendar");
+      const headerTitle = document.getElementById("calendar-title");
+      if (!cal) return;
+
+      while (cal.childNodes.length > 1) cal.removeChild(cal.lastChild);
+
+      const today = new Date();
+      const year = today.getFullYear();
+      const month = today.getMonth();
+
+      const monthNames = [
+        "January","February","March","April","May","June",
+        "July","August","September","October","November","December"
+      ];
+
+      if (headerTitle) {
+        headerTitle.textContent = `${monthNames[month]} ${year}`;
+      }
+
+      const firstDay = new Date(year, month, 1);
+      const startDay = firstDay.getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      for (let i = 0; i < startDay; i++) {
+        const empty = document.createElement("div");
+        empty.classList.add("calendar-day");
+        cal.appendChild(empty);
+      }
+
+      for (let i = 1; i <= daysInMonth; i++) {
+        const d = document.createElement("div");
+        d.classList.add("calendar-day");
+        d.textContent = i;
+
+        if (i === today.getDate()) d.classList.add("active");
+        if (i % 5 === 0 || i % 7 === 0) d.classList.add("has-events");
+
+        cal.appendChild(d);
+      }
+    }
+
+    function initChart() {
+      const canvas = document.getElementById("alarmChart");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+          datasets: [{
+            label: "Completions",
+            data: [12, 19, 14, 15, 16, 12, 10],
+            borderColor: "#0B6EFD",
+            backgroundColor: "rgba(11, 110, 253, 0.1)",
+            tension: 0.3,
+            fill: true
+          }]
+        },
+        options: { plugins: { legend: { display: false } } }
+      });
+    }
+
+    function initTaskCheckboxes() {
+      document.querySelectorAll(".task-checkbox").forEach(cb => {
+        cb.addEventListener("click", () => cb.classList.toggle("checked"));
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Today label (Indian style)
+      const label = document.getElementById("today-label");
+      if (label) {
+        if (window.liloUtils && typeof window.liloUtils.formatTodayLabel === "function") {
+          label.textContent = "Today • " + window.liloUtils.formatTodayLabel();
+        } else {
+          const now = new Date();
+          const opts = {
+            weekday: "long",
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+          };
+          label.textContent = "Today • " + now.toLocaleDateString("en-IN", opts);
+        }
+      }
+
+      // Calendar / chart / checkboxes
+      generateCalendar();
+      initChart();
+      initTaskCheckboxes();
+
+      // User panel
+      const avatar = document.getElementById("user-avatar");
+      const panel = document.getElementById("user-panel");
+      if (avatar && panel) {
+        avatar.addEventListener("click", (e) => {
+          e.stopPropagation();
+          panel.classList.toggle("open");
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!panel.contains(e.target) && e.target !== avatar) {
+            panel.classList.remove("open");
+          }
+        });
+      }
+
+      // Quick Add opens chat window
+      const quickAdd = document.getElementById("quick-add-btn");
+      const chatWindow = document.getElementById("lilo-window");
+      if (quickAdd && chatWindow) {
+        quickAdd.addEventListener("click", () => chatWindow.classList.add("open"));
+      }
+      // NOTE: chat bubble open/close is handled in js/chatbot-animations.js
+    });
+  </script>
+</body>
+</html>
